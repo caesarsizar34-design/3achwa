@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لعبة الخائن</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎮 لعبة الخائن</h1>
+    
+    <div class="add-player">
+      <input type="text" id="playerName" placeholder="أدخل اسم اللاعب">
+      <button onclick="addPlayerFromInput()">➕ إضافة لاعب</button>
+    </div>
+
+    <div class="players-list">
+      <h3>👥 قائمة اللاعبين:</h3>
+      <ul id="playersList"></ul>
+    </div>
+
+    <button id="startGameBtn" onclick="startGame()">🚀 بدء اللعبة</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function addPlayerFromInput() {
+      const name = document.getElementById('playerName').value.trim();
+      if (name !== "") {
+        addPlayer(name);
+        updatePlayersList();
+        document.getElementById('playerName').value = "";
+      }
+    }
+
+    function updatePlayersList() {
+      const list = document.getElementById('playersList');
+      list.innerHTML = "";
+      players.forEach(player => {
+        const li = document.createElement('li');
+        li.textContent = player;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
